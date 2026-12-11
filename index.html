@@ -4,9 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e2a33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ماركت برو">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>ماركت برو</title>
-<link rel="manifest" href="manifest.json?v=2">
-<link rel="stylesheet" href="assets/fonts-rubik.css?v=2">
+<link rel="manifest" href="manifest.json?v=3">
+<link rel="stylesheet" href="assets/fonts-rubik.css?v=3">
 <style>
   :root{
     --teal:#0fb5a3; --teal-dk:#0a9384; --navy:#0e2a33; --ink:#15242c;
@@ -22,12 +27,12 @@
 
   header{background:var(--card);padding:14px 16px 12px;position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)}
   .top{display:flex;align-items:center;gap:8px;margin-bottom:11px}
-  .wordmark{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
+  .wordmark{white-space:nowrap;font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
   .wordmark em{font-style:normal;color:var(--teal)}
   .deliver{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted);margin-inline-start:auto}
   .deliver .ic{width:14px;height:14px;color:var(--teal)}
-  .deliver b{color:var(--ink)}
-  .eta{background:var(--teal);color:#fff;border-radius:999px;font-size:10.5px;font-weight:800;padding:4px 10px}
+  .deliver b{color:var(--ink);white-space:nowrap}
+  .eta{white-space:nowrap;background:var(--teal);color:#fff;border-radius:999px;font-size:10.5px;font-weight:800;padding:4px 10px}
   .search{position:relative}
   .search input{width:100%;border:none;background:#eef3f3;border-radius:999px;padding:12px 44px 12px 16px;font-size:13px;font-family:inherit;font-weight:600;color:var(--ink)}
   .search input::placeholder{color:#9aa8ad}
@@ -66,6 +71,17 @@
 
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:10px 14px 4px}
   @media(max-width:400px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:380px){
+    header{padding:12px 12px 10px}
+    .wordmark{font-size:18px}
+    .deliver{font-size:10.5px}
+    .eta{font-size:9.5px;padding:4px 8px}
+    .top{gap:6px}
+  }
+  @media(max-width:480px){
+    .search input,.fld input,.fld textarea{font-size:16px}
+  }
+  button,a,.cat,.circ{touch-action:manipulation}
   .pitem{background:var(--card);border-radius:14px;padding:8px 6px 9px;text-align:center;position:relative;border:1px solid var(--line)}
   .pitem .thumb{height:64px;display:flex;align-items:center;justify-content:center;border-radius:10px;margin-bottom:6px}
   .pitem .thumb .ic{width:30px;height:30px}
@@ -224,8 +240,8 @@
   <button class="wa" id="sendBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.6.1-.7l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4.1.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>إرسال الطلب واتساب</button>
 </div>
 
-<script src="products.js?v=2"></script>
-<script src="assets/icons.js?v=2"></script>
+<script src="products.js?v=3"></script>
+<script src="assets/icons.js?v=3"></script>
 <script>
 document.getElementById('searchIc').innerHTML = ICONS['search'];
 document.getElementById('basketIc').innerHTML = ICONS['shopping-basket'];
