@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2a33">
+<meta name="robots" content="noindex">
+<title>لوحة تحكم ماركت برو</title>
+<link rel="stylesheet" href="assets/fonts-rubik.css?v=4">
+<style>
+  :root{--teal:#0fb5a3;--teal-dk:#0a9384;--navy:#0e2a33;--ink:#15242c;--bg:#f6f8f8;--card:#fff;--muted:#7d8a90;--line:#e9eeee;--amber:#92610a;--danger:#dc2626}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Rubik',Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--ink);max-width:480px;margin:0 auto;min-height:100vh;padding:0 0 40px}
+  .ic{display:inline-flex;align-items:center;justify-content:center}.ic svg{width:100%;height:100%}
+  header{background:var(--navy);color:#fff;padding:16px;position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px}
+  header .ttl{font-size:18px;font-weight:800}header .sub{font-size:11px;opacity:.75;font-weight:600}
+  .hbtn{margin-inline-start:auto;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+  .pad{padding:14px 14px 0}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .card h2{font-size:14.5px;font-weight:800;margin-bottom:10px}
+  .fld{margin-bottom:10px}.fld label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:5px}
+  .fld input,.fld select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit;font-weight:600;background:#f8fafa;color:var(--ink)}
+  .fld input:focus,.fld select:focus{outline:2px solid var(--teal);background:#fff;border-color:var(--teal)}
+  .row2{display:flex;gap:8px}.row2 .fld{flex:1}
+  .btn{border:none;border-radius:13px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;width:100%}
+  .btn-p{background:var(--teal);color:#fff}.btn-n{background:var(--navy);color:#fff}
+  .btn-g{background:#eef3f3;color:var(--ink)}.btn:disabled{opacity:.5}
+  .msg{font-size:12.5px;font-weight:700;text-align:center;padding:8px;border-radius:10px;margin-top:8px;display:none}
+  .msg.ok{display:block;background:#e7f8f3;color:var(--teal-dk)}.msg.bad{display:block;background:#fee2e2;color:var(--danger)}
+  .status{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+  .status .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+  .dot.on{background:var(--teal)}.dot.off{background:var(--amber)}
+  .status button{margin-inline-start:auto;width:auto;padding:9px 14px;font-size:12px}
+  .prow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .prow:last-child{border-bottom:none}
+  .prow .thumb{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .prow .thumb .ic{width:19px;height:19px}
+  .prow .nm{flex:1;font-size:13px;font-weight:700;line-height:1.5}
+  .prow .pr{font-size:12px;font-weight:700;color:var(--teal-dk);white-space:nowrap}
+  .prow .pr s{color:var(--muted);font-weight:600;margin-inline-end:4px}
+  .mini{border:1.5px solid var(--line);background:#fff;border-radius:9px;font-size:11.5px;font-weight:800;padding:6px 10px;cursor:pointer;font-family:inherit}
+  .mini.ed{color:var(--navy)}.mini.dl{color:var(--danger);border-color:#fecaca}
+  .catname{font-size:12.5px;font-weight:800;color:var(--muted);margin:12px 0 2px}
+  .empty{text-align:center;color:var(--muted);font-size:13px;font-weight:600;padding:22px 0}
+  .lockwrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .lockcard{background:var(--card);border-radius:20px;padding:26px 20px;width:100%;max-width:380px;text-align:center;box-shadow:0 10px 30px rgba(14,42,51,.08)}
+  .lockcard .logo{width:64px;height:64px;background:var(--navy);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+  .lockcard .logo .ic{width:32px;height:32px;color:var(--teal)}
+  .lockcard h1{font-size:19px;font-weight:800;margin-bottom:4px}
+  .lockcard p{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:16px}
+  .hint{font-size:11px;color:var(--muted);font-weight:600;margin-top:10px;line-height:1.8}
+  button{touch-action:manipulation}
+</style>
+</head>
+<body>
+
+<div class="lockwrap" id="loginView">
+  <div class="lockcard">
+    <div class="logo"><span class="ic" data-ic="shopping-basket"></span></div>
+    <h1>لوحة تحكم ماركت برو</h1>
+    <p>إدارة الأصناف والأسعار</p>
+    <div class="fld"><label>كلمة السر</label><input type="password" id="pw" autocomplete="current-password" placeholder="••••••••"></div>
+    <button class="btn btn-n" id="loginBtn">دخول</button>
+    <div class="msg bad" id="loginErr"></div>
+  </div>
+</div>
+
+<div id="appView" style="display:none">
+<header>
+  <div><div class="ttl">لوحة التحكم</div><div class="sub">ماركت برو — عين شمش</div></div>
+  <button class="hbtn" id="logoutBtn">خروج</button>
+</header>
+<div class="pad">
+  <div class="card">
+    <div class="status">
+      <span class="dot off" id="pubDot"></span>
+      <span id="pubText">الزوار شايفين الأصناف التجريبية</span>
+      <button class="btn btn-p" id="pubBtn">اعتماد الأصناف</button>
+    </div>
+    <div class="hint" id="pubHint"></div>
+  </div>
+  <div class="card" id="importCard" style="display:none">
+    <h2>ابدأ بسرعة</h2>
+    <button class="btn btn-g" id="importBtn">استيراد الأصناف التجريبية (٢٤ صنف) وبعدين عدّل عليها</button>
+  </div>
+  <div class="card">
+    <h2 id="formTitle">إضافة صنف</h2>
+    <div class="fld"><label>اسم الصنف</label><input id="fName" placeholder="مثال: لبن كامل الدسم ١ لتر"></div>
+    <div class="row2">
+      <div class="fld"><label>السعر (ج.م)</label><input id="fPrice" inputmode="decimal" placeholder="٣٢"></div>
+      <div class="fld"><label>سعر قبل الخصم (اختياري)</label><input id="fOld" inputmode="decimal" placeholder="٣٩"></div>
+    </div>
+    <div class="row2">
+      <div class="fld"><label>القسم</label><select id="fCat"></select></div>
+      <div class="fld" id="newCatFld" style="display:none"><label>اسم القسم الجديد</label><input id="fNewCat" placeholder="مثال: حلويات"></div>
+    </div>
+    <div class="fld"><label>الأيقونة</label><select id="fIcon"></select></div>
+    <div class="row2">
+      <button class="btn btn-p" id="saveBtn">حفظ الصنف</button>
+      <button class="btn btn-g" id="cancelBtn" style="display:none">إلغاء</button>
+    </div>
+    <div class="msg" id="formMsg"></div>
+  </div>
+  <div class="card">
+    <h2>الأصناف (<span id="pCount">٠</span>)</h2>
+    <div id="plist"><div class="empty">جاري التحميل…</div></div>
+  </div>
+  <div class="card">
+    <h2>تغيير كلمة السر</h2>
+    <div class="fld"><label>كلمة السر الجديدة</label><input type="password" id="np1" autocomplete="new-password"></div>
+    <div class="fld"><label>تأكيد كلمة السر</label><input type="password" id="np2" autocomplete="new-password"></div>
+    <button class="btn btn-g" id="chpwBtn">تغيير</button>
+    <div class="msg" id="pwMsg"></div>
+  </div>
+</div>
+</div>
+
+<script src="assets/icons.js?v=4"></script>
+<script src="products.js?v=4"></script>
+<script>
+document.querySelectorAll('[data-ic]').forEach(el=>{ el.innerHTML = ICONS[el.dataset.ic] || ''; });
+const SAMPLE_PRODUCTS = PRODUCTS.map(p=>({...p}));
+
+const KEY = 'AIzaSyASIyEelb2OiPtUVgpFGddzILLp5BuSr4Q';
+const EMAIL = 'admin@market-pro.app';
+const FS = 'https://firestore.googleapis.com/v1/projects/daftar-aldakhl/databases/(default)/documents';
+const arNum = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const PALETTE = ["#f59e0b","#16a34a","#2563eb","#b45309","#0891b2","#7c3aed","#db2777","#dc2626","#0d9488","#ca8a04"];
+const ICON_CHOICES = {
+  "gift":"هدية / عرض","percent":"خصم %","yogurt":"زبادي","tomato":"طماطم","potato":"بطاطس","onion":"بصل",
+  "banana":"موز","apple":"تفاح","carrot":"خضار","leaf":"ورقيات","milk":"لبن","cheese":"جبنة","egg":"بيض",
+  "baguette":"فينو","toast":"توست","croissant":"مخبوزات","sandwich":"ساندوتش","bottle":"مياه","cup-soda":"مشروب غازي",
+  "glass-water":"عصير/كوباية","citrus":"عصير برتقال","coffee":"قهوة","tea":"شاي","rice":"أرز","pasta":"مكرونة",
+  "sugar":"سكر","wheat":"حبوب","oil":"زيت","fish":"تونة/سمك","drumstick":"فراخ","cookie":"بسكويت/حلويات",
+  "washing-machine":"غسيل","droplets":"صابون","spray-can":"منظف","utensils":"أدوات"
+};
+let TOK = null, products = [], cats = CATEGORIES.slice(), published = false, editingId = null;
+
+const val = v => v==null ? null : (v.stringValue!==undefined ? v.stringValue :
+  v.doubleValue!==undefined ? v.doubleValue :
+  v.integerValue!==undefined ? Number(v.integerValue) :
+  v.booleanValue!==undefined ? v.booleanValue : null);
+const S = v => ({stringValue:String(v)});
+const N = v => ({doubleValue:Number(v)});
+const Bv = b => ({booleanValue:!!b});
+const catsToFS = list => ({arrayValue:{values:list.map(c=>({mapValue:{fields:{id:S(c.id),name:S(c.name),icon:S(c.icon),tint:S(c.tint)}}}))}});
+const catsFromFS = f => ((((f||{}).arrayValue)||{}).values||[]).map(c=>{const m=c.mapValue.fields;return {id:val(m.id),name:val(m.name),icon:val(m.icon),tint:val(m.tint)};});
+
+async function post(url, body, tok){
+  const r = await fetch(url, {method:'POST',headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:JSON.stringify(body)});
+  const d = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error && d.error.message ? d.error.message : ('HTTP '+r.status));
+  return d;
+}
+async function login(pw){
+  const d = await post('https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+KEY, {email:EMAIL,password:pw,returnSecureToken:true});
+  TOK = d.idToken; localStorage.setItem('mp_rt', d.refreshToken);
+}
+async function refreshTok(){
+  const rt = localStorage.getItem('mp_rt'); if(!rt) throw new Error('no session');
+  const d = await post('https://securetoken.googleapis.com/v1/token?key='+KEY, {grant_type:'refresh_token',refresh_token:rt});
+  TOK = d.id_token; localStorage.setItem('mp_rt', d.refresh_token);
+}
+async function api(path, opts, retried){
+  opts = opts || {}; opts.method = opts.method || 'GET';
+  opts.headers = {'Content-Type':'application/json', Authorization:'Bearer '+TOK};
+  const r = await fetch(FS+path, opts);
+  if(r.status===401 && !retried){ await refreshTok(); return api(path, opts, true); }
+  if(r.status===404) return null;
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json().catch(()=>null);
+}
+
+async function loadAll(){
+  const meta = await api('/mp_meta/config');
+  if(meta && meta.fields){
+    published = !!val(meta.fields.published);
+    const c = catsFromFS(meta.fields.cats);
+    if(c.length){ cats = c; }
+  }
+  const r = await api('/mp_products?pageSize=500');
+  const docs = (r && r.documents) || [];
+  products = docs.map(d=>{const f=d.fields||{};return {
+    id:d.name.split('/').pop(), name:val(f.name)||'', price:val(f.price)||0,
+    oldPrice:val(f.oldPrice)||null, cat:val(f.cat)||'grocery', icon:val(f.icon)||'wheat', ord:val(f.ord)||0
+  };}).sort((a,b)=>a.ord-b.ord);
+  renderAll();
+}
+
+const $ = id => document.getElementById(id);
+function msg(el, text, ok){ el.textContent = text; el.className = 'msg ' + (ok?'ok':'bad'); setTimeout(()=>{ el.className='msg'; }, 4000); }
+
+function renderStatus(){
+  $('pubDot').className = 'dot ' + (published?'on':'off');
+  $('pubText').textContent = published ? 'أصناف المحل معتمدة وظاهرة للزوار' : 'الزوار شايفين الأصناف التجريبية';
+  $('pubBtn').textContent = published ? 'إرجاع العينة' : 'اعتماد الأصناف';
+  $('pubHint').textContent = published
+    ? 'الموقع دلوقتي يعرض القائمة اللي تحت دي. أي تعديل هنا يظهر للزوار على طول.'
+    : 'لما تعتمد، الموقع يعرض الأصناف اللي هنا بدل العينة وتختفي لافتة «نسخة تجريبية».';
+  $('importCard').style.display = products.length===0 ? '' : 'none';
+}
+function renderCatSelect(){
+  const sel = $('fCat'); sel.innerHTML = '';
+  cats.forEach(c=>{ const o=document.createElement('option'); o.value=c.id; o.textContent=c.name; sel.appendChild(o); });
+  const o=document.createElement('option'); o.value='__new'; o.textContent='＋ قسم جديد…'; sel.appendChild(o);
+}
+function renderIconSelect(){
+  const sel = $('fIcon'); sel.innerHTML = '';
+  Object.keys(ICON_CHOICES).forEach(k=>{ const o=document.createElement('option'); o.value=k; o.textContent=ICON_CHOICES[k]; sel.appendChild(o); });
+}
+function productRow(p, tint){
+  const row = document.createElement('div'); row.className='prow';
+  row.innerHTML =
+    '<div class="thumb" style="background:'+tint+'1a;color:'+tint+'"><span class="ic">'+(ICONS[p.icon]||ICONS['wheat'])+'</span></div>' +
+    '<div class="nm"></div>' +
+    '<div class="pr">'+(p.oldPrice?'<s>'+arNum(p.oldPrice)+'</s>':'')+arNum(p.price)+' ج.م</div>' +
+    '<button class="mini ed">تعديل</button><button class="mini dl">حذف</button>';
+  row.querySelector('.nm').textContent = p.name;
+  row.querySelector('.ed').onclick = ()=>startEdit(p);
+  row.querySelector('.dl').onclick = ()=>delProduct(p);
+  return row;
+}
+function renderList(){
+  $('pCount').textContent = arNum(products.length);
+  const el = $('plist'); el.innerHTML = '';
+  if(!products.length){ el.innerHTML = '<div class="empty">لا توجد أصناف بعد — اضيف أول صنف فوق أو استورد العينة.</div>'; return; }
+  cats.forEach(c=>{
+    const items = products.filter(p=>p.cat===c.id);
+    if(!items.length) return;
+    const h = document.createElement('div'); h.className='catname'; h.textContent = c.name; el.appendChild(h);
+    items.forEach(p=>el.appendChild(productRow(p, c.tint)));
+  });
+  products.filter(p=>!cats.find(c=>c.id===p.cat)).forEach(p=>el.appendChild(productRow(p, '#888')));
+}
+function renderAll(){ renderStatus(); renderCatSelect(); renderIconSelect(); renderList(); }
+
+</script>
+<script>
+function startEdit(p){
+  editingId = p.id;
+  $('formTitle').textContent = 'تعديل: ' + p.name;
+  $('fName').value = p.name; $('fPrice').value = p.price; $('fOld').value = p.oldPrice || '';
+  $('fCat').value = cats.find(c=>c.id===p.cat) ? p.cat : '__new';
+  $('newCatFld').style.display = $('fCat').value==='__new' ? '' : 'none';
+  $('fIcon').value = ICON_CHOICES[p.icon] ? p.icon : 'wheat';
+  $('cancelBtn').style.display = '';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function resetForm(){
+  editingId = null;
+  $('formTitle').textContent = 'إضافة صنف';
+  $('fName').value=''; $('fPrice').value=''; $('fOld').value=''; $('fNewCat').value='';
+  $('newCatFld').style.display='none'; $('cancelBtn').style.display='none';
+}
+const latin = s => (s||'').replace(/[٠-٩]/g, d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+async function saveProduct(){
+  const name = $('fName').value.trim();
+  const price = parseFloat(latin($('fPrice').value));
+  const oldv = $('fOld').value.trim();
+  const old = oldv ? parseFloat(latin(oldv)) : null;
+  if(!name) return msg($('formMsg'),'اكتب اسم الصنف', false);
+  if(!(price>0)) return msg($('formMsg'),'اكتب سعر صحيح', false);
+  let catId = $('fCat').value;
+  if(catId === '__new'){
+    const cn = $('fNewCat').value.trim();
+    if(!cn) return msg($('formMsg'),'اكتب اسم القسم الجديد', false);
+    catId = 'c' + Date.now().toString(36);
+    cats.push({id:catId, name:cn, icon:'wheat', tint:PALETTE[cats.length % PALETTE.length]});
+    await saveMeta();
+  }
+  const id = editingId || ('p' + Date.now().toString(36));
+  const ord = editingId ? ((products.find(p=>p.id===editingId)||{}).ord||0) : (products.reduce((m,p)=>Math.max(m,p.ord),0)+1);
+  const fields = {name:S(name), price:N(price), cat:S(catId), icon:S($('fIcon').value), ord:N(ord)};
+  fields.oldPrice = old ? N(old) : {nullValue:null};
+  await api('/mp_products/'+id, {method:'PATCH', body:JSON.stringify({fields})});
+  msg($('formMsg'), editingId ? 'اتعدل ✅' : 'اتضاف ✅', true);
+  resetForm();
+  await loadAll();
+}
+async function delProduct(p){
+  if(!confirm('حذف «'+p.name+'» نهائيًا؟')) return;
+  await api('/mp_products/'+p.id, {method:'DELETE'});
+  await loadAll();
+}
+async function saveMeta(){
+  await api('/mp_meta/config?updateMask.fieldPaths=published&updateMask.fieldPaths=cats',
+    {method:'PATCH', body:JSON.stringify({fields:{published:Bv(published), cats:catsToFS(cats)}})});
+}
+async function importSamples(){
+  const btn = $('importBtn'); btn.disabled = true; btn.textContent = 'جاري الاستيراد…';
+  for(let i=0;i<SAMPLE_PRODUCTS.length;i++){
+    const p = SAMPLE_PRODUCTS[i];
+    const fields = {name:S(p.name), price:N(p.price), cat:S(p.cat), icon:S(p.icon), ord:N(i+1)};
+    fields.oldPrice = p.oldPrice ? N(p.oldPrice) : {nullValue:null};
+    await api('/mp_products/'+p.id, {method:'PATCH', body:JSON.stringify({fields})});
+  }
+  await loadAll();
+}
+async function changePw(){
+  const a=$('np1').value, b=$('np2').value;
+  if(a.length<6) return msg($('pwMsg'),'كلمة السر لازم ٦ حروف على الأقل', false);
+  if(a!==b) return msg($('pwMsg'),'التأكيد مش مطابق', false);
+  const d = await post('https://identitytoolkit.googleapis.com/v1/accounts:update?key='+KEY, {idToken:TOK, newPassword:a, returnSecureToken:true});
+  TOK = d.idToken; if(d.refreshToken) localStorage.setItem('mp_rt', d.refreshToken);
+  $('np1').value=''; $('np2').value='';
+  msg($('pwMsg'),'اتغيرت ✅ استخدمها من المرة الجاية', true);
+}
+
+function showApp(){ $('loginView').style.display='none'; $('appView').style.display=''; }
+
+$('loginBtn').onclick = async ()=>{
+  $('loginErr').className='msg';
+  try{ await login($('pw').value); showApp(); await loadAll(); }
+  catch(e){ $('loginErr').textContent = 'كلمة السر غلط أو في مشكلة اتصال'; $('loginErr').className='msg bad'; }
+};
+$('pw').addEventListener('keydown', e=>{ if(e.key==='Enter') $('loginBtn').click(); });
+$('logoutBtn').onclick = ()=>{ localStorage.removeItem('mp_rt'); location.reload(); };
+$('saveBtn').onclick = ()=>saveProduct().catch(e=>msg($('formMsg'),'حصل خطأ: '+e.message,false));
+$('cancelBtn').onclick = resetForm;
+$('fCat').onchange = ()=>{ $('newCatFld').style.display = $('fCat').value==='__new' ? '' : 'none'; };
+$('pubBtn').onclick = async ()=>{
+  published = !published;
+  try{ await saveMeta(); renderStatus(); }catch(e){ published=!published; alert('حصل خطأ: '+e.message); }
+};
+$('importBtn').onclick = ()=>importSamples().catch(e=>{ $('importBtn').disabled=false; $('importBtn').textContent='استيراد الأصناف التجريبية (٢٤ صنف) وبعدين عدّل عليها'; alert('حصل خطأ: '+e.message); });
+$('chpwBtn').onclick = ()=>changePw().catch(e=>msg($('pwMsg'),'حصل خطأ: '+e.message,false));
+
+// دخول تلقائي لو في جلسة محفوظة
+(async ()=>{
+  if(!localStorage.getItem('mp_rt')) return;
+  try{ await refreshTok(); showApp(); await loadAll(); }catch(e){ localStorage.removeItem('mp_rt'); }
+})();
+</script>
+</body>
+</html>

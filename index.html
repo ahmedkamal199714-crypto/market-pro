@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="ماركت برو">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <title>ماركت برو</title>
-<link rel="manifest" href="manifest.json?v=3">
-<link rel="stylesheet" href="assets/fonts-rubik.css?v=3">
+<link rel="manifest" href="manifest.json?v=4">
+<link rel="stylesheet" href="assets/fonts-rubik.css?v=4">
 <style>
   :root{
     --teal:#0fb5a3; --teal-dk:#0a9384; --navy:#0e2a33; --ink:#15242c;
@@ -149,7 +149,7 @@
 </head>
 <body>
 
-<div class="banner">نسخة تجريبية للمعاينة — الأصناف والأسعار عينة مبدئية وهتتبدل بقائمة المحل المعتمدة</div>
+<div class="banner" id="sampleBanner">نسخة تجريبية للمعاينة — الأصناف والأسعار عينة مبدئية وهتتبدل بقائمة المحل المعتمدة</div>
 
 <header>
   <div class="top">
@@ -240,8 +240,8 @@
   <button class="wa" id="sendBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.6.1-.7l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4.1.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>إرسال الطلب واتساب</button>
 </div>
 
-<script src="products.js?v=3"></script>
-<script src="assets/icons.js?v=3"></script>
+<script src="products.js?v=4"></script>
+<script src="assets/icons.js?v=4"></script>
 <script>
 document.getElementById('searchIc').innerHTML = ICONS['search'];
 document.getElementById('basketIc').innerHTML = ICONS['shopping-basket'];
@@ -404,6 +404,41 @@ if(location.hash === '#preview-cart'){
   cart['p1'] = 1; cart['p9'] = 2; cart['p18'] = 1; cart['p15'] = 2; cart['p21'] = 1; cart['p6'] = 2;
   refresh();
 }
+</script>
+
+<script>
+// لو الأدمن اعتمد الأصناف، الموقع يحمّلها من قاعدة البيانات بدل العينة
+(async ()=>{
+  const B = 'https://firestore.googleapis.com/v1/projects/daftar-aldakhl/databases/(default)/documents';
+  const fv = v => v==null ? null : (v.stringValue!==undefined ? v.stringValue :
+    v.doubleValue!==undefined ? v.doubleValue :
+    v.integerValue!==undefined ? Number(v.integerValue) :
+    v.booleanValue!==undefined ? v.booleanValue : null);
+  try{
+    const metaR = await fetch(B + '/mp_meta/config');
+    if(!metaR.ok) return;
+    const meta = await metaR.json();
+    if(!fv((meta.fields||{}).published)) return;
+    const catsRaw = (((((meta.fields||{}).cats||{}).arrayValue)||{}).values)||[];
+    const r = await fetch(B + '/mp_products?pageSize=500');
+    if(!r.ok) return;
+    const docs = (await r.json()).documents || [];
+    if(!docs.length) return;
+    const prods = docs.map(d=>{ const f=d.fields||{}; return {
+      id:d.name.split('/').pop(), name:fv(f.name)||'', price:fv(f.price)||0,
+      oldPrice:fv(f.oldPrice)||null, cat:fv(f.cat)||'grocery', icon:fv(f.icon)||'wheat', ord:fv(f.ord)||0
+    };}).sort((a,b)=>a.ord-b.ord);
+    if(catsRaw.length){
+      const nc = catsRaw.map(c=>{ const m=c.mapValue.fields; return {id:fv(m.id),name:fv(m.name),icon:fv(m.icon),tint:fv(m.tint)}; });
+      CATEGORIES.length = 0; nc.forEach(c=>CATEGORIES.push(c));
+    }
+    PRODUCTS.length = 0; prods.forEach(p=>PRODUCTS.push(p));
+    if(!CATEGORIES.find(c=>c.id===currentCat)) currentCat = CATEGORIES[0] ? CATEGORIES[0].id : 'offers';
+    const bn = document.getElementById('sampleBanner');
+    if(bn) bn.style.display = 'none';
+    renderCats(); renderGrid();
+  }catch(e){ /* عند أي مشكلة اتصال تفضل النسخة المحلية */ }
+})();
 </script>
 </body>
 </html>
