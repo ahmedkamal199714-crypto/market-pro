@@ -1,0 +1,11 @@
+{
+  "name": "ماركت برو",
+  "short_name": "ماركت برو",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "start_url": "./index.html",
+  "background_color": "#f4f6f4",
+  "theme_color": "#0e2a33",
+  "icons": []
+}

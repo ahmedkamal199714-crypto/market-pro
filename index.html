@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2a33">
+<title>ماركت برو</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/fonts-rubik.css">
+<style>
+  :root{
+    --teal:#0fb5a3; --teal-dk:#0a9384; --navy:#0e2a33; --ink:#15242c;
+    --bg:#f6f8f8; --card:#fff; --muted:#7d8a90; --line:#e9eeee;
+    --amber-bg:#fff6e5; --amber:#92610a; --danger:#dc2626; --wa:#22b358;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Rubik',Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--ink);max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:150px}
+  .ic{display:inline-flex;align-items:center;justify-content:center}
+  .ic svg{width:100%;height:100%}
+
+  .banner{background:var(--amber-bg);color:var(--amber);font-size:11.5px;font-weight:600;text-align:center;padding:7px 14px;line-height:1.7}
+
+  header{background:var(--card);padding:14px 16px 12px;position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)}
+  .top{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+  .wordmark{font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.3px}
+  .wordmark em{font-style:normal;color:var(--teal)}
+  .deliver{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--muted);margin-inline-start:auto}
+  .deliver .ic{width:14px;height:14px;color:var(--teal)}
+  .deliver b{color:var(--ink)}
+  .eta{background:var(--teal);color:#fff;border-radius:999px;font-size:10.5px;font-weight:800;padding:4px 10px}
+  .search{position:relative}
+  .search input{width:100%;border:none;background:#eef3f3;border-radius:999px;padding:12px 44px 12px 16px;font-size:13px;font-family:inherit;font-weight:600;color:var(--ink)}
+  .search input::placeholder{color:#9aa8ad}
+  .search input:focus{outline:2px solid var(--teal);background:#fff}
+  .search .ic{position:absolute;top:50%;transform:translateY(-50%);inset-inline-start:15px;width:17px;height:17px;color:#9aa8ad}
+
+  .promos{display:flex;gap:10px;overflow-x:auto;padding:14px 14px 4px;scrollbar-width:none;scroll-snap-type:x mandatory}
+  .promos::-webkit-scrollbar{display:none}
+  .promo{flex:0 0 74%;scroll-snap-align:center;border-radius:18px;padding:16px;color:#fff;position:relative;overflow:hidden;min-height:118px;display:flex;flex-direction:column;justify-content:center}
+  .promo.p1{background:linear-gradient(115deg,#0e2a33,#154a5c 65%,#0fb5a3)}
+  .promo.p2{background:linear-gradient(115deg,#0a9384,#0fb5a3 60%,#3fd4c2)}
+  .promo .tag{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:999px;font-size:10.5px;font-weight:800;padding:3px 11px;width:fit-content;margin-bottom:8px}
+  .promo h2{font-size:17px;font-weight:800;line-height:1.5;max-width:70%}
+  .promo p{font-size:11px;opacity:.9;font-weight:600;margin-top:4px;max-width:68%;line-height:1.7}
+  .promo .big{position:absolute;inset-inline-end:14px;bottom:10px;width:64px;height:64px;opacity:.85}
+  .promo .big .ic{width:100%;height:100%;color:rgba(255,255,255,.9)}
+
+  .circles{display:flex;gap:14px;overflow-x:auto;padding:14px 14px 2px;scrollbar-width:none}
+  .circles::-webkit-scrollbar{display:none}
+  .circ{flex:0 0 auto;width:64px;text-align:center;cursor:pointer;background:none;border:none;font-family:inherit}
+  .circ .d{width:64px;height:64px;border-radius:50%;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9.5px;font-weight:800;line-height:1.35;padding:6px;box-shadow:0 4px 10px rgba(14,42,51,.22)}
+  .circ .d .ic{width:17px;height:17px;color:var(--teal);margin-bottom:3px}
+  .circ span.lb{display:block;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:6px}
+
+  .sec-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px}
+  .sec-head h3{font-size:15.5px;font-weight:800;color:var(--navy)}
+  .sec-head .more{font-size:11px;font-weight:800;color:var(--teal)}
+
+  .cats{display:flex;gap:10px;overflow-x:auto;padding:2px 14px 6px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{flex:0 0 84px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:11px 4px 9px;text-align:center;cursor:pointer;font-family:inherit}
+  .cat .tile{width:42px;height:42px;border-radius:13px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center}
+  .cat .tile .ic{width:23px;height:23px}
+  .cat .nm{font-size:10.5px;font-weight:800;color:var(--ink);line-height:1.4}
+  .cat.on{border-color:var(--teal);box-shadow:0 3px 10px rgba(15,181,163,.18)}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:10px 14px 4px}
+  @media(max-width:400px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .pitem{background:var(--card);border-radius:14px;padding:8px 6px 9px;text-align:center;position:relative;border:1px solid var(--line)}
+  .pitem .thumb{height:64px;display:flex;align-items:center;justify-content:center;border-radius:10px;margin-bottom:6px}
+  .pitem .thumb .ic{width:30px;height:30px}
+  .pitem .nm{font-size:10px;font-weight:700;line-height:1.45;height:29px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .pitem .pr{font-size:11.5px;font-weight:800;color:var(--teal-dk);margin-top:3px}
+  .pitem .pr s{color:#b6c0c4;font-size:9.5px;font-weight:600;display:block}
+  .pitem .plus{position:absolute;top:6px;inset-inline-end:6px;width:24px;height:24px;border:none;border-radius:50%;background:var(--teal);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(15,181,163,.4)}
+  .pitem .plus .ic{width:13px;height:13px}
+  .pitem .qty{position:absolute;top:6px;inset-inline-end:6px;min-width:24px;height:24px;border-radius:12px;background:var(--navy);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 7px;cursor:pointer;border:none}
+  .empty{padding:36px 16px;text-align:center;color:var(--muted);font-size:13px;font-weight:600;grid-column:1/-1}
+
+  .info{margin:16px 14px 0;background:var(--card);border-radius:16px;border:1px solid var(--line);padding:14px}
+  .info h4{font-size:13.5px;font-weight:800;margin-bottom:8px;color:var(--navy)}
+  .info .r{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;color:var(--muted);padding:5px 0;line-height:1.7}
+  .info .r .ic{width:27px;height:27px;border-radius:8px;background:#e2f6f3;color:var(--teal-dk);flex:0 0 auto;padding:6px}
+  .info .r b{color:var(--ink)}
+
+  .bnav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:var(--card);border-top:1px solid var(--line);display:flex;z-index:36;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+  .bnav button{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit;padding:4px 0;position:relative}
+  .bnav button .ic{width:21px;height:21px}
+  .bnav button.on{color:var(--teal-dk)}
+  .bnav .bdg{position:absolute;top:0;inset-inline-start:calc(50% + 2px);background:var(--teal);color:#fff;border-radius:999px;font-size:9px;font-weight:800;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+
+  .cta{position:fixed;bottom:74px;inset-inline:14px;max-width:452px;margin:0 auto;z-index:35;background:var(--navy);color:#fff;border:none;border-radius:14px;padding:13px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 22px rgba(14,42,51,.4);cursor:pointer;font-family:inherit;transition:transform .25s,opacity .25s}
+  .cta.hide{transform:translateY(20px);opacity:0;pointer-events:none}
+  .cta .ic{width:19px;height:19px;color:var(--teal)}
+  .cta .lbl{font-size:13.5px;font-weight:800;flex:1;text-align:start}
+  .cta .tot{font-size:13.5px;font-weight:800;color:#7fe5db}
+
+  .ov{position:fixed;inset:0;background:rgba(10,25,31,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+  .ov.open{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;z-index:50;max-height:90vh;overflow-y:auto;padding:10px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(102%);transition:transform .3s}
+  .sheet.open{transform:none}
+  .grip{width:42px;height:4px;border-radius:99px;background:#dfe7e7;margin:6px auto 12px}
+  .sheet h2{font-size:16px;font-weight:800;margin-bottom:4px;color:var(--navy)}
+  .line{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .line .thumb{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .line .thumb .ic{width:20px;height:20px}
+  .line .nm{flex:1;font-size:12.5px;font-weight:700;line-height:1.5}
+  .line .q{font-size:11.5px;color:var(--muted);font-weight:700}
+  .line .pr{font-size:13px;font-weight:800;white-space:nowrap;color:var(--navy)}
+  .totrow{display:flex;justify-content:space-between;align-items:center;padding:13px 2px 2px;font-size:15.5px;font-weight:800}
+  .totrow .v{color:var(--teal-dk)}
+
+  .fld{margin-top:13px}
+  .fld label{display:block;font-size:12px;font-weight:800;margin-bottom:6px}
+  .fld input,.fld textarea{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;font-size:13.5px;font-family:inherit;font-weight:600;background:#f8fafa}
+  .fld input:focus,.fld textarea:focus{outline:none;border-color:var(--teal);background:#fff}
+  .seg{display:flex;gap:9px;margin-top:4px}
+  .seg button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px;font-size:13px;font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit}
+  .seg button .ic{width:19px;height:19px}
+  .seg button.sel{border-color:var(--teal);background:#e2f6f3;color:var(--teal-dk)}
+  .note{display:none;align-items:center;gap:7px;font-size:11.5px;color:var(--danger);font-weight:700;margin-top:8px}
+  .note.show{display:flex}
+  .note .ic{width:15px;height:15px;flex:0 0 auto}
+  .addr{display:none}
+  .addr.show{display:block}
+  .chk{display:flex;align-items:center;gap:9px;margin-top:11px;font-size:12.5px;font-weight:700}
+  .chk input{width:18px;height:18px;accent-color:var(--teal)}
+  .err{display:none;color:var(--danger);font-size:12px;font-weight:700;margin-top:10px;text-align:center}
+  .err.show{display:block}
+  .wa{width:100%;margin-top:16px;border:none;background:var(--wa);color:#fff;border-radius:14px;padding:15px;font-size:15px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;font-family:inherit;box-shadow:0 6px 16px rgba(34,179,88,.35)}
+  .wa svg{width:20px;height:20px}
+</style>
+</head>
+<body>
+
+<div class="banner">نسخة تجريبية للمعاينة — الأصناف والأسعار عينة مبدئية وهتتبدل بقائمة المحل المعتمدة</div>
+
+<header>
+  <div class="top">
+    <span class="wordmark">ماركت <em>برو</em></span>
+    <span class="deliver"><span class="ic" data-ic="map-pin"></span>التوصيل إلى: <b>عين شمش</b></span>
+    <span class="eta">استلام أو توصيل</span>
+  </div>
+  <div class="search">
+    <span class="ic" id="searchIc"></span>
+    <input type="text" id="q" placeholder="دوّر على خضار، لبن، منظفات…">
+  </div>
+</header>
+
+<div class="promos" id="promos">
+  <div class="promo p1">
+    <span class="tag">ماركت برو</span>
+    <h2>كل احتياجات بيتك في مكان واحد</h2>
+    <p>اطلب من التطبيق والطلب يوصلنا واتساب على طول</p>
+    <div class="big"><span class="ic" data-ic="shopping-basket"></span></div>
+  </div>
+  <div class="promo p2">
+    <span class="tag">توصيل سريع</span>
+    <h2>توصيل لحد باب البيت</h2>
+    <p>داخل منطقة عين شمش فقط — أو استلم من المحل</p>
+    <div class="big"><span class="ic" data-ic="bike"></span></div>
+  </div>
+</div>
+
+<div class="circles">
+  <button class="circ" data-jump="offers"><span class="d"><span class="ic" data-ic="percent"></span>أفضل<br>العروض</span><span class="lb">العروض</span></button>
+  <button class="circ" data-jump="veg"><span class="d"><span class="ic" data-ic="carrot"></span>طازج<br>يوميًا</span><span class="lb">خضار وفاكهة</span></button>
+  <button class="circ" data-jump="dairy"><span class="d"><span class="ic" data-ic="milk"></span>ألبان<br>وأجبان</span><span class="lb">الألبان</span></button>
+  <button class="circ" data-jump="drinks"><span class="d"><span class="ic" data-ic="cup-soda"></span>مشروبات<br>باردة</span><span class="lb">مشروبات</span></button>
+  <button class="circ" data-jump="clean"><span class="d"><span class="ic" data-ic="spray-can"></span>نظافة<br>البيت</span><span class="lb">منظفات</span></button>
+</div>
+
+<div class="sec-head"><h3>الأقسام</h3></div>
+<div class="cats" id="cats"></div>
+
+<div class="sec-head"><h3 id="gridTitle">الأصناف</h3><span class="more" id="gridCount"></span></div>
+<div class="grid" id="grid"></div>
+
+<div class="info" id="infoSec">
+  <h4>معلومات المحل</h4>
+  <div class="r"><span class="ic" data-ic="map-pin"></span><span>نخدم منطقة <b>عين شمش</b> فقط — استلام من المحل أو توصيل</span></div>
+  <div class="r"><span class="ic" data-ic="phone"></span><span>للطلب أو الاستفسار: <b dir="ltr">01105265585</b> (واتساب)</span></div>
+  <div class="r"><span class="ic" data-ic="check-circle"></span><span>الطلب بيتبعت واتساب برسالة واحدة فيها كل التفاصيل</span></div>
+</div>
+
+<button class="cta hide" id="cta">
+  <span class="ic" id="basketIc"></span>
+  <span class="lbl" id="ctaLbl">إتمام الطلب</span>
+  <span class="tot" id="ctaTot"></span>
+</button>
+
+<div class="bnav">
+  <button class="on" data-nav="top"><span class="ic" data-ic="shopping-basket"></span>السوق</button>
+  <button data-nav="offers"><span class="ic" data-ic="percent"></span>العروض</button>
+  <button data-nav="cart"><span class="ic" data-ic="shopping-cart"></span>السلة<span class="bdg" id="navBdg" style="display:none">0</span></button>
+  <button data-nav="info"><span class="ic" data-ic="store"></span>المحل</button>
+</div>
+
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet">
+  <div class="grip"></div>
+  <h2>إتمام الطلب</h2>
+  <div id="lines"></div>
+  <div class="totrow"><span>الإجمالي</span><span class="v" id="total"></span></div>
+
+  <div class="fld"><label>الاسم</label><input type="text" id="custName" placeholder="اكتب اسمك"></div>
+  <div class="fld"><label>رقم الموبايل</label><input type="tel" id="custPhone" placeholder="01xxxxxxxxx" dir="ltr" style="text-align:right"></div>
+
+  <div class="fld">
+    <label>طريقة الاستلام</label>
+    <div class="seg">
+      <button id="segP" class="sel"><span class="ic" data-ic="store"></span>استلام من المحل</button>
+      <button id="segD"><span class="ic" data-ic="bike"></span>توصيل</button>
+    </div>
+    <div class="note" id="areaNote"><span class="ic" data-ic="map-pin"></span>التوصيل متاح داخل منطقة عين شمش فقط</div>
+  </div>
+
+  <div class="addr" id="addrBlk">
+    <div class="fld"><label>العنوان بالتفصيل (عين شمش)</label><textarea id="custAddr" rows="2" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة"></textarea></div>
+    <div class="chk"><input type="checkbox" id="areaOk"><label for="areaOk">أؤكد إن العنوان داخل منطقة عين شمش</label></div>
+  </div>
+
+  <div class="err" id="formErr"></div>
+  <button class="wa" id="sendBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.6.1-.7l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4.1.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>إرسال الطلب واتساب</button>
+</div>
+
+<script src="products.js"></script>
+<script src="assets/icons.js"></script>
+<script>
+document.getElementById('searchIc').innerHTML = ICONS['search'];
+document.getElementById('basketIc').innerHTML = ICONS['shopping-basket'];
+document.querySelectorAll('[data-ic]').forEach(el=>{ el.innerHTML = ICONS[el.dataset.ic] || ''; });
+
+const cart = {};
+let currentCat = 'offers';
+let mode = 'pickup';
+const arNum = n => String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const tintOf = id => (CATEGORIES.find(c=>c.id===id)||{}).tint || '#0fb5a3';
+const tileStyle = t => 'background:' + t + '1a;color:' + t;
+
+function productCard(p){
+  const t = tintOf(p.cat);
+  const el = document.createElement('div');
+  el.className = 'pitem';
+  const qty = cart[p.id] || 0;
+  el.innerHTML =
+    (qty === 0
+      ? '<button class="plus"><span class="ic">' + ICONS['plus'] + '</span></button>'
+      : '<button class="qty">' + arNum(qty) + '</button>') +
+    '<div class="thumb" style="' + tileStyle(t) + '"><span class="ic">' + (ICONS[p.icon]||'') + '</span></div>' +
+    '<div class="nm">' + p.name + '</div>' +
+    '<div class="pr">' + (p.oldPrice ? '<s>' + arNum(p.oldPrice) + '</s>' : '') + arNum(p.price) + ' ' + STORE.currency + '</div>';
+  el.querySelector('button').onclick = ()=>{
+    if(qty === 0) cart[p.id] = 1;
+    else { cart[p.id]++; }
+    refresh();
+  };
+  if(qty > 0){
+    // ضغطة مطولة أو ضغطتين؟ خليناها بسيطة: ضغطة على الرقم تزيد، ونقصان عن طريق السلة
+    el.querySelector('button').oncontextmenu = e=>{ e.preventDefault(); cart[p.id]--; if(cart[p.id] <= 0) delete cart[p.id]; refresh(); };
+  }
+  return el;
+}
+
+function renderCats(){
+  const el = document.getElementById('cats');
+  el.innerHTML = '';
+  CATEGORIES.forEach(c=>{
+    const b = document.createElement('button');
+    b.className = 'cat' + (currentCat === c.id ? ' on' : '');
+    b.innerHTML = '<span class="tile" style="' + tileStyle(c.tint) + '"><span class="ic">' + (ICONS[c.icon]||'') + '</span></span><span class="nm">' + c.name + '</span>';
+    b.onclick = ()=>{ currentCat = c.id; renderCats(); renderGrid(); };
+    el.appendChild(b);
+  });
+}
+
+function renderGrid(){
+  const q = document.getElementById('q').value.trim();
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  const searching = q.length > 0;
+  document.getElementById('promos').style.display = searching ? 'none' : '';
+  document.getElementById('cats').style.display = searching ? 'none' : '';
+  document.getElementById('gridTitle').textContent = searching ? 'نتائج البحث' : 'الأصناف';
+  const list = searching ? PRODUCTS.filter(p=>p.name.includes(q)) : PRODUCTS.filter(p=>p.cat===currentCat);
+  document.getElementById('gridCount').textContent = searching ? '' : arNum(list.length) + ' صنف';
+  if(list.length === 0){
+    grid.innerHTML = '<div class="empty">لا توجد نتائج مطابقة لـ «' + q + '»</div>';
+    return;
+  }
+  list.forEach(p=>grid.appendChild(productCard(p)));
+}
+
+function items(){ return PRODUCTS.filter(p=>cart[p.id]); }
+function total(){ return items().reduce((s,p)=>s + p.price * cart[p.id], 0); }
+function count(){ return items().reduce((s,p)=>s + cart[p.id], 0); }
+
+function refreshBar(){
+  const n = count();
+  document.getElementById('cta').classList.toggle('hide', n === 0);
+  document.getElementById('ctaTot').textContent = arNum(total()) + ' ' + STORE.currency;
+  const bdg = document.getElementById('navBdg');
+  bdg.style.display = n === 0 ? 'none' : 'flex';
+  bdg.textContent = arNum(n);
+}
+function refresh(){ renderGrid(); refreshBar(); }
+
+const sheet = document.getElementById('sheet'), ov = document.getElementById('ov');
+function openSheet(){
+  const lines = document.getElementById('lines');
+  lines.innerHTML = '';
+  items().forEach(p=>{
+    const t = tintOf(p.cat);
+    const d = document.createElement('div');
+    d.className = 'line';
+    d.innerHTML = '<span class="thumb" style="' + tileStyle(t) + '"><span class="ic">' + (ICONS[p.icon]||'') + '</span></span>' +
+      '<span class="nm">' + p.name + '<br><span class="q">' + arNum(p.price) + ' ' + STORE.currency + '</span></span>' +
+      '<span class="stepper" style="display:flex;align-items:center;gap:6px">' +
+        '<button data-a="m" style="width:26px;height:26px;border:none;border-radius:8px;background:#eef3f3;color:var(--teal-dk);font-weight:800;cursor:pointer">−</button>' +
+        '<b style="min-width:18px;text-align:center;font-size:13px">' + arNum(cart[p.id]) + '</b>' +
+        '<button data-a="p" style="width:26px;height:26px;border:none;border-radius:8px;background:var(--teal);color:#fff;font-weight:800;cursor:pointer">+</button>' +
+      '</span>';
+    d.querySelector('[data-a="m"]').onclick = ()=>{ cart[p.id]--; if(cart[p.id] <= 0) delete cart[p.id]; refresh(); openSheet(); if(count()===0) closeSheet(); };
+    d.querySelector('[data-a="p"]').onclick = ()=>{ cart[p.id]++; refresh(); openSheet(); };
+    lines.appendChild(d);
+  });
+  document.getElementById('total').textContent = arNum(total()) + ' ' + STORE.currency;
+  sheet.classList.add('open'); ov.classList.add('open');
+}
+function closeSheet(){ sheet.classList.remove('open'); ov.classList.remove('open'); }
+document.getElementById('cta').onclick = openSheet;
+ov.onclick = closeSheet;
+
+document.querySelectorAll('.bnav button').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('.bnav button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    const nav = b.dataset.nav;
+    if(nav === 'top') window.scrollTo({top:0, behavior:'smooth'});
+    if(nav === 'offers'){ currentCat = 'offers'; renderCats(); renderGrid(); document.getElementById('cats').scrollIntoView({behavior:'smooth'}); }
+    if(nav === 'cart'){ if(count() > 0) openSheet(); }
+    if(nav === 'info') document.getElementById('infoSec').scrollIntoView({behavior:'smooth'});
+  };
+});
+document.querySelectorAll('.circ').forEach(c=>{
+  c.onclick = ()=>{ currentCat = c.dataset.jump; renderCats(); renderGrid(); document.getElementById('cats').scrollIntoView({behavior:'smooth'}); };
+});
+
+const segP = document.getElementById('segP'), segD = document.getElementById('segD');
+const addrBlk = document.getElementById('addrBlk'), areaNote = document.getElementById('areaNote');
+segP.onclick = ()=>{ mode='pickup'; segP.classList.add('sel'); segD.classList.remove('sel'); addrBlk.classList.remove('show'); areaNote.classList.remove('show'); };
+segD.onclick = ()=>{ mode='delivery'; segD.classList.add('sel'); segP.classList.remove('sel'); addrBlk.classList.add('show'); areaNote.classList.add('show'); };
+
+document.getElementById('sendBtn').onclick = ()=>{
+  const err = document.getElementById('formErr');
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const addr = document.getElementById('custAddr').value.trim();
+  const ok = document.getElementById('areaOk').checked;
+  let msg = '';
+  if(!name) msg = 'اكتب اسمك من فضلك';
+  else if(!phone) msg = 'اكتب رقم موبايلك';
+  else if(mode === 'delivery' && !addr) msg = 'اكتب العنوان بالتفصيل للتوصيل';
+  else if(mode === 'delivery' && !ok) msg = 'التوصيل داخل عين شمش فقط — أكد إن العنوان داخل المنطقة';
+  if(msg){ err.textContent = msg; err.classList.add('show'); return; }
+  err.classList.remove('show');
+  let text = 'طلب جديد — ماركت برو\n────────\n';
+  items().forEach(p=>{ text += '• ' + p.name + ' × ' + arNum(cart[p.id]) + ' — ' + arNum(p.price*cart[p.id]) + ' ' + STORE.currency + '\n'; });
+  text += '────────\nالإجمالي: ' + arNum(total()) + ' ' + STORE.currency + '\n';
+  text += 'الاسم: ' + name + '\nالتليفون: ' + phone + '\n';
+  text += mode === 'delivery' ? ('النوع: توصيل (عين شمش)\nالعنوان: ' + addr + '\n') : 'النوع: استلام من المحل\n';
+  window.open('https://wa.me/' + STORE.ordersPhoneIntl + '?text=' + encodeURIComponent(text), '_blank');
+};
+
+document.getElementById('q').addEventListener('input', renderGrid);
+
+renderCats(); renderGrid(); refreshBar();
+
+if(location.hash === '#preview-checkout'){
+  cart['p1'] = 1; cart['p9'] = 2; cart['p18'] = 1;
+  refresh(); openSheet(); segD.onclick();
+  document.getElementById('custName').value = 'أحمد محمد';
+  document.getElementById('custPhone').value = '01001234567';
+  document.getElementById('custAddr').value = 'شارع مصطفى حافظ، عمارة ١٢، الدور الثالث';
+  document.getElementById('areaOk').checked = true;
+}
+if(location.hash === '#preview-cart'){
+  cart['p1'] = 1; cart['p9'] = 2; cart['p18'] = 1; cart['p15'] = 2; cart['p21'] = 1; cart['p6'] = 2;
+  refresh();
+}
+</script>
+</body>
+</html>
